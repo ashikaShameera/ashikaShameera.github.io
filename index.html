@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ashika Shameera — AI Data Scientist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#050810;--bg2:#090d1a;--bg3:#0e1525;
+  --surface:rgba(255,255,255,0.04);--surface2:rgba(255,255,255,0.07);
+  --border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.15);
+  --cyan:#00e5ff;--cyan2:#00b8d4;--teal:#00bfa5;--purple:#7c4dff;
+  --text:#e8eaf6;--text2:#9fa8da;--text3:#5c6bc0;
+  --ff:'Syne',sans-serif;--mono:'JetBrains Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--ff);overflow-x:hidden;cursor:none}
+.cursor{width:10px;height:10px;border-radius:50%;background:var(--cyan);position:fixed;top:0;left:0;pointer-events:none;z-index:9999;mix-blend-mode:screen;transition:opacity .2s}
+.cursor-ring{width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(0,229,255,.45);position:fixed;top:0;left:0;pointer-events:none;z-index:9998}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--cyan2);border-radius:2px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.1rem 4rem;display:flex;align-items:center;justify-content:space-between;background:rgba(5,8,16,.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
+.logo{font-size:1rem;font-weight:800;letter-spacing:-.02em;color:var(--cyan);text-decoration:none}
+.logo span{color:var(--text)}
+.nav-links{display:flex;gap:2.2rem;list-style:none}
+.nav-links a{text-decoration:none;color:var(--text2);font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;transition:color .25s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--cyan);transition:width .25s}
+.nav-links a:hover{color:var(--cyan)}.nav-links a:hover::after{width:100%}
+.nav-cta{border:1px solid var(--cyan);color:var(--cyan);padding:.45rem 1.1rem;border-radius:3px;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:all .25s}
+.nav-cta:hover{background:var(--cyan);color:var(--bg)}
+
+/* HERO */
+#hero{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden}
+#neural-canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero-content{position:relative;z-index:2;padding:0 4rem;max-width:950px}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(0,229,255,.07);border:1px solid rgba(0,229,255,.2);border-radius:2rem;padding:.4rem 1rem;margin-bottom:2rem;font-family:var(--mono);font-size:.72rem;color:var(--cyan);letter-spacing:.06em}
+.hero-badge .dot{width:6px;height:6px;border-radius:50%;background:var(--teal);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.75)}}
+.hero-name{font-size:clamp(2.8rem,7vw,6.5rem);font-weight:800;line-height:.95;letter-spacing:-.04em;margin-bottom:1rem;color:#fff}
+.hero-name .accent{color:var(--cyan);display:inline-block;position:relative}
+.hero-name .accent::after{content:'';position:absolute;bottom:6px;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--teal));opacity:.5;border-radius:2px}
+.hero-title{font-family:var(--mono);font-size:.95rem;color:var(--text2);margin-bottom:2rem;letter-spacing:.04em}
+.type-cursor{display:inline-block;width:2px;height:.9em;background:var(--cyan);animation:blink .8s infinite;vertical-align:middle;margin-left:2px}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.hero-desc{font-size:1.05rem;line-height:1.9;color:var(--text2);max-width:580px;margin-bottom:3rem}
+.hero-desc strong{color:var(--text)}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{background:var(--cyan);color:var(--bg);padding:.8rem 2rem;border-radius:3px;text-decoration:none;font-weight:700;font-size:.88rem;letter-spacing:.05em;transition:all .3s;box-shadow:0 0 28px rgba(0,229,255,.22)}
+.btn-primary:hover{box-shadow:0 0 48px rgba(0,229,255,.45);transform:translateY(-2px)}
+.btn-outline{border:1px solid var(--border2);color:var(--text);padding:.8rem 2rem;border-radius:3px;text-decoration:none;font-weight:600;font-size:.88rem;letter-spacing:.05em;transition:all .3s}
+.btn-outline:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-2px)}
+.hero-stats{position:absolute;right:4rem;bottom:4rem;z-index:2;display:flex;gap:2.5rem}
+.stat .num{font-size:2rem;font-weight:800;color:var(--cyan);line-height:1;text-align:center}
+.stat .label{font-size:.65rem;color:var(--text3);font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-top:.3rem;text-align:center}
+.scroll-indicator{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:.5rem;color:var(--text3);font-size:.65rem;font-family:var(--mono);letter-spacing:.12em;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-7px)}}
+.scroll-indicator .arrow{width:18px;height:18px;border-right:1.5px solid var(--text3);border-bottom:1.5px solid var(--text3);transform:rotate(45deg)}
+
+/* SECTIONS */
+section{padding:7rem 4rem}
+.section-label{font-family:var(--mono);font-size:.72rem;color:var(--cyan);letter-spacing:.22em;text-transform:uppercase;margin-bottom:.8rem;display:flex;align-items:center;gap:.8rem}
+.section-label::before{content:'//';opacity:.45}
+h2.section-title{font-size:clamp(1.9rem,3.8vw,3rem);font-weight:800;letter-spacing:-.03em;color:#fff;margin-bottom:1rem}
+.section-line{width:56px;height:2px;background:linear-gradient(90deg,var(--cyan),transparent);margin-bottom:4rem}
+
+/* ABOUT */
+#about{background:var(--bg2)}
+.about-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:5rem;align-items:start}
+.about-left{display:flex;flex-direction:column;gap:1.2rem}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.4rem 1.6rem;position:relative;overflow:hidden;transition:all .3s}
+.stat-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(to bottom,var(--cyan),var(--teal))}
+.stat-card:hover{border-color:rgba(0,229,255,.25);background:var(--surface2)}
+.stat-card .sc-label{font-family:var(--mono);font-size:.65rem;color:var(--text3);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.4rem}
+.stat-card .sc-value{font-size:1.6rem;font-weight:800;color:var(--cyan);line-height:1}
+.stat-card .sc-sub{font-size:.75rem;color:var(--text2);margin-top:.2rem;font-family:var(--mono)}
+.info-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.2rem 1.6rem;display:flex;align-items:center;gap:1rem;transition:all .3s}
+.info-card:hover{border-color:rgba(0,229,255,.2);background:var(--surface2)}
+.info-card .ic-icon{font-size:1.3rem;flex-shrink:0}
+.info-card .ic-label{font-family:var(--mono);font-size:.62rem;color:var(--text3);letter-spacing:.1em;text-transform:uppercase}
+.info-card .ic-value{font-size:.85rem;font-weight:600;color:var(--text);margin-top:.15rem}
+.about-text p{font-size:.98rem;line-height:1.9;color:var(--text2);margin-bottom:1.1rem}
+.about-text strong{color:var(--text)}
+.ieee-badge{display:inline-flex;align-items:center;gap:.6rem;background:rgba(124,77,255,.1);border:1px solid rgba(124,77,255,.3);border-radius:4px;padding:.5rem 1rem;margin-bottom:1.5rem;font-size:.78rem;color:#b39ddb;font-family:var(--mono);text-decoration:none;transition:all .3s;letter-spacing:.02em}
+.ieee-badge:hover{background:rgba(124,77,255,.2);border-color:rgba(124,77,255,.55);color:#ce93d8}
+.about-tag{display:inline-block;background:rgba(0,229,255,.07);border:1px solid rgba(0,229,255,.18);color:var(--cyan);font-size:.68rem;font-family:var(--mono);padding:.28rem .75rem;border-radius:2rem;margin:.22rem;letter-spacing:.04em}
+
+/* SKILLS */
+#skills{background:var(--bg)}
+.stack-section{margin-bottom:2.8rem}
+.stack-section h3{font-size:.72rem;font-family:var(--mono);color:var(--cyan);letter-spacing:.18em;text-transform:uppercase;margin-bottom:1.2rem;display:flex;align-items:center;gap:.8rem}
+.stack-section h3::after{content:'';flex:1;height:1px;background:var(--border)}
+.tech-pills{display:flex;flex-wrap:wrap;gap:.6rem}
+.tech-pill{background:var(--surface);border:1px solid var(--border);padding:.48rem 1rem;border-radius:4px;font-size:.76rem;font-family:var(--mono);color:var(--text2);transition:all .28s;cursor:default}
+.tech-pill:hover{border-color:var(--cyan);color:var(--cyan);background:rgba(0,229,255,.05);transform:translateY(-2px)}
+
+/* PROJECTS */
+#projects{background:var(--bg2)}
+.pub-card{background:rgba(124,77,255,.06);border:1px solid rgba(124,77,255,.2);border-radius:8px;padding:2rem;margin-bottom:3rem;position:relative;overflow:hidden;text-decoration:none;display:block;transition:all .3s}
+.pub-card:hover{border-color:rgba(124,77,255,.45);background:rgba(124,77,255,.1);transform:translateY(-3px)}
+.pub-card::before{content:'IEEE';position:absolute;right:2rem;top:50%;transform:translateY(-50%);font-size:5rem;font-weight:800;color:rgba(124,77,255,.07);font-family:var(--mono);pointer-events:none}
+.pub-tag{font-size:.62rem;font-family:var(--mono);color:#b39ddb;letter-spacing:.18em;text-transform:uppercase;margin-bottom:.8rem;display:block}
+.pub-card h3{font-size:1.05rem;font-weight:700;color:#fff;margin-bottom:.4rem;line-height:1.4}
+.pub-card .venue{font-size:.76rem;font-family:var(--mono);color:#9575cd;margin-bottom:.7rem}
+.pub-card p{font-size:.83rem;line-height:1.75;color:var(--text2)}
+.pub-card .ext-link{font-size:.72rem;font-family:var(--mono);color:var(--cyan);margin-top:.9rem;display:inline-block;letter-spacing:.05em}
+.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.project-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.8rem;transition:all .35s;position:relative;overflow:hidden}
+.project-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--cyan),var(--teal));transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.project-card:hover{border-color:rgba(0,229,255,.28);transform:translateY(-5px);background:var(--surface2);box-shadow:0 18px 55px rgba(0,0,0,.4),0 0 35px rgba(0,229,255,.05)}
+.project-card:hover::before{transform:scaleX(1)}
+.project-icon{font-size:1.8rem;margin-bottom:1rem;display:block}
+.project-tag{font-size:.6rem;font-family:var(--mono);color:var(--cyan);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.6rem;display:block}
+.project-card h3{font-size:.98rem;font-weight:700;color:#fff;margin-bottom:.65rem;line-height:1.35}
+.project-card p{font-size:.8rem;line-height:1.78;color:var(--text2)}
+.project-meta{display:flex;gap:.35rem;flex-wrap:wrap;margin-top:1.2rem}
+.project-meta span{font-size:.58rem;background:rgba(255,255,255,.04);border:1px solid var(--border);padding:.18rem .5rem;border-radius:2px;color:var(--text3);font-family:var(--mono)}
+.project-link{position:absolute;top:1.1rem;right:1.1rem;width:27px;height:27px;border:1px solid var(--border);border-radius:3px;display:flex;align-items:center;justify-content:center;color:var(--text3);text-decoration:none;transition:all .3s;font-size:.82rem}
+.project-link:hover{border-color:var(--cyan);color:var(--cyan)}
+
+/* EXPERIENCE */
+#experience{background:var(--bg)}
+.timeline{position:relative;padding-left:2.5rem}
+.timeline::before{content:'';position:absolute;left:0;top:.5rem;bottom:.5rem;width:1px;background:linear-gradient(to bottom,var(--cyan),transparent)}
+.timeline-item{position:relative;margin-bottom:3.5rem;opacity:0;transform:translateX(-20px);transition:all .6s ease}
+.timeline-item.visible{opacity:1;transform:none}
+.timeline-dot{position:absolute;left:-2.5rem;top:.5rem;width:10px;height:10px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px rgba(0,229,255,.6);transform:translateX(-4.5px)}
+.timeline-period{font-family:var(--mono);font-size:.68rem;color:var(--cyan);letter-spacing:.12em;margin-bottom:.5rem}
+.timeline-role{font-size:1.1rem;font-weight:700;color:#fff;margin-bottom:.2rem}
+.timeline-company{font-size:.88rem;color:var(--text2);margin-bottom:.8rem}
+.timeline-company strong{color:var(--teal)}
+.timeline-desc ul{list-style:none;padding:0}
+.timeline-desc ul li{font-size:.85rem;line-height:1.8;color:var(--text2);padding-left:1rem;position:relative;margin-bottom:.5rem}
+.timeline-desc ul li::before{content:'›';position:absolute;left:0;color:var(--cyan)}
+.timeline-tags{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:1rem}
+.timeline-tag{font-size:.58rem;font-family:var(--mono);background:rgba(0,229,255,.05);border:1px solid rgba(0,229,255,.14);color:var(--cyan);padding:.2rem .55rem;border-radius:2px;letter-spacing:.06em}
+
+/* EDUCATION */
+#education{background:var(--bg2)}
+.edu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.edu-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.8rem;transition:all .3s;position:relative;overflow:hidden}
+.edu-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);transform:scaleX(0);transition:transform .3s}
+.edu-card:hover{border-color:rgba(0,229,255,.28);transform:translateY(-4px)}
+.edu-card:hover::before{transform:scaleX(1)}
+.edu-year{font-family:var(--mono);font-size:.67rem;color:var(--cyan);letter-spacing:.12em;margin-bottom:.7rem}
+.edu-card h3{font-size:.92rem;font-weight:700;color:#fff;margin-bottom:.4rem;line-height:1.4}
+.edu-card .school{font-size:.78rem;color:var(--text2);margin-bottom:.5rem;font-family:var(--mono)}
+.edu-card .detail{font-size:.75rem;color:var(--text3)}
+.cgpa{display:inline-block;background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.22);color:var(--cyan);font-size:.68rem;font-family:var(--mono);padding:.22rem .58rem;border-radius:2px;margin-top:.5rem}
+
+/* LEADERSHIP */
+#leadership{background:var(--bg)}
+.lead-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem}
+.lead-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.4rem 1.6rem;display:flex;gap:1rem;align-items:flex-start;transition:all .3s}
+.lead-card:hover{border-color:rgba(0,229,255,.22);background:var(--surface2)}
+.lead-icon{font-size:1.4rem;flex-shrink:0;margin-top:.1rem}
+.lead-card h4{font-size:.88rem;font-weight:700;color:#fff;margin-bottom:.3rem}
+.lead-card p{font-size:.78rem;color:var(--text2);line-height:1.65}
+
+/* CONTACT */
+#contact{background:var(--bg2);text-align:center}
+.contact-inner{max-width:600px;margin:0 auto}
+.contact-inner p{font-size:1rem;line-height:1.85;color:var(--text2);margin-bottom:3rem}
+.contact-links{display:flex;justify-content:center;gap:.9rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.contact-link{display:flex;align-items:center;gap:.55rem;text-decoration:none;color:var(--text2);border:1px solid var(--border);padding:.7rem 1.2rem;border-radius:4px;font-size:.78rem;font-family:var(--mono);transition:all .3s;letter-spacing:.03em}
+.contact-link:hover{border-color:var(--cyan);color:var(--cyan);background:rgba(0,229,255,.04)}
+.location-block{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.6rem 2.5rem;display:inline-block}
+.location-block .lbl{font-family:var(--mono);font-size:.65rem;color:var(--text3);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.45rem}
+.location-block .loc{font-size:1.05rem;font-weight:700;color:var(--cyan)}
+footer{background:var(--bg);border-top:1px solid var(--border);padding:2.2rem 4rem;display:flex;justify-content:space-between;align-items:center}
+.footer-copy{font-size:.75rem;font-family:var(--mono);color:var(--text3)}
+.footer-copy span{color:var(--cyan)}
+.footer-links{display:flex;gap:1.5rem}
+.footer-links a{font-size:.72rem;font-family:var(--mono);color:var(--text3);text-decoration:none;transition:color .3s}
+.footer-links a:hover{color:var(--cyan)}
+
+/* ANIMATIONS */
+.fade-up{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.fade-up.visible{opacity:1;transform:none}
+.fade-left{opacity:0;transform:translateX(-28px);transition:opacity .7s ease,transform .7s ease}
+.fade-left.visible{opacity:1;transform:none}
+.fade-right{opacity:0;transform:translateX(28px);transition:opacity .7s ease,transform .7s ease}
+.fade-right.visible{opacity:1;transform:none}
+.delay-1{transition-delay:.1s}.delay-2{transition-delay:.2s}.delay-3{transition-delay:.3s}.delay-4{transition-delay:.4s}.delay-5{transition-delay:.5s}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .projects-grid{grid-template-columns:1fr 1fr}
+  .edu-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:900px){
+  nav{padding:1.1rem 2rem}.hero-content{padding:0 2rem}
+  .hero-stats{right:2rem;bottom:2rem;gap:2rem}
+  section{padding:5rem 2rem}
+  .about-grid{grid-template-columns:1fr;gap:3rem}
+  .lead-grid{grid-template-columns:1fr}
+  footer{flex-direction:column;gap:1rem;text-align:center;padding:2rem}
+}
+@media(max-width:600px){
+  .projects-grid{grid-template-columns:1fr}
+  .edu-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .hero-stats{position:static;margin-top:2.5rem;justify-content:flex-start;padding-left:1.5rem}
+  section{padding:4rem 1.5rem}
+  footer{padding:1.8rem 1.5rem}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">ashika<span>.shameera</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:ashikashameera@gmail.com" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="neural-canvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      AI Data Scientist @ IFS &nbsp;·&nbsp; Colombo, Sri Lanka
+    </div>
+    <h1 class="hero-name">
+      Ashika<br><span class="accent">Shameera</span>
+    </h1>
+    <div class="hero-title">&gt; <span id="type-text"></span><span class="type-cursor"></span></div>
+    <p class="hero-desc">
+      Specialized in <strong>Artificial Intelligence &amp; Blockchain</strong> with nearly 2 years of industry experience.
+      A <strong>published IEEE researcher</strong> passionate about building intelligent, real-world AI solutions
+      that drive impact at enterprise scale.
+    </p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">View My Work</a>
+      <a href="https://github.com/ashikaShameera" target="_blank" rel="noopener" class="btn-outline">GitHub Profile</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="num">2+</div><div class="label">Years Exp</div></div>
+    <div class="stat"><div class="num">3.87</div><div class="label">CGPA</div></div>
+    <div class="stat"><div class="num">1</div><div class="label">IEEE Paper</div></div>
+  </div>
+  <div class="scroll-indicator"><span>SCROLL</span><div class="arrow"></div></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About me</div>
+  <h2 class="section-title">AI, Blockchain &amp;<br>Enterprise Automation</h2>
+  <div class="section-line"></div>
+  <div class="about-grid">
+    <div class="about-left fade-left">
+      <div class="stat-card">
+        <div class="sc-label">Current Role</div>
+        <div class="sc-value" style="font-size:1.15rem;letter-spacing:-.01em">AI Data Scientist</div>
+        <div class="sc-sub">IFS · Jan 2026 – Present</div>
+      </div>
+      <div class="stat-card">
+        <div class="sc-label">Academic Achievement</div>
+        <div class="sc-value">3.87</div>
+        <div class="sc-sub">CGPA · AI Specialization · UOK</div>
+      </div>
+      <div class="stat-card">
+        <div class="sc-label">Industry Experience</div>
+        <div class="sc-value">~2 yrs</div>
+        <div class="sc-sub">Data Science · AI Engineering · Automation</div>
+      </div>
+      <div class="info-card">
+        <span class="ic-icon">📍</span>
+        <div>
+          <div class="ic-label">Location</div>
+          <div class="ic-value">Colombo, Sri Lanka</div>
+        </div>
+      </div>
+      <div class="info-card">
+        <span class="ic-icon">🎓</span>
+        <div>
+          <div class="ic-label">University</div>
+          <div class="ic-value">University of Kelaniya</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-text fade-right">
+      <a href="https://ieeexplore.ieee.org/document/11407766/authors#authors" target="_blank" rel="noopener" class="ieee-badge">
+        📄 Published IEEE Researcher · ICATC 2025 &nbsp;↗
+      </a>
+      <p>I'm an <strong>AI Data Scientist at IFS</strong> with a rare combination of expertise in Artificial Intelligence and Blockchain. I hold a BSc (Hons) in Computer Science from the University of Kelaniya with an AI specialization and a strong academic record of 3.87 CGPA.</p>
+      <p>With nearly <strong>2 years of hands-on industry experience</strong>, I've worked across data science, AI engineering, and enterprise automation — building everything from eKYC pipelines and LLM-powered AI agents to blockchain-based patient management systems and Azure-driven workflow platforms.</p>
+      <p>I'm a <strong>published IEEE researcher</strong> (ICATC 2025), President of the ISACA Student Group, and a President Scout — bringing the same leadership and precision from extracurriculars to every engineering challenge I take on.</p>
+      <div style="margin-top:1.6rem;display:flex;flex-wrap:wrap;gap:.22rem">
+        <span class="about-tag">AI Agents / LLMs</span>
+        <span class="about-tag">eKYC / OCR</span>
+        <span class="about-tag">Deep Learning</span>
+        <span class="about-tag">Blockchain</span>
+        <span class="about-tag">Azure AI</span>
+        <span class="about-tag">Power Automate</span>
+        <span class="about-tag">Copilot Studio</span>
+        <span class="about-tag">Time-Series</span>
+        <span class="about-tag">Computer Vision</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label fade-up">Skills &amp; tools</div>
+  <h2 class="section-title fade-up delay-1">Technical Expertise</h2>
+  <div class="section-line"></div>
+
+  <div class="stack-section fade-up delay-1">
+    <h3>AI &amp; Machine Learning</h3>
+    <div class="tech-pills">
+      <span class="tech-pill">PyTorch</span>
+      <span class="tech-pill">TensorFlow</span>
+      <span class="tech-pill">Scikit-learn</span>
+      <span class="tech-pill">LangGraph</span>
+      <span class="tech-pill">CrewAI</span>
+      <span class="tech-pill">OpenAI API</span>
+      <span class="tech-pill">HuggingFace</span>
+      <span class="tech-pill">OpenCV</span>
+      <span class="tech-pill">NumPy</span>
+      <span class="tech-pill">Pandas</span>
+      <span class="tech-pill">Matplotlib</span>
+      <span class="tech-pill">XGBoost</span>
+      <span class="tech-pill">CatBoost</span>
+      <span class="tech-pill">BERT</span>
+      <span class="tech-pill">LSTM</span>
+      <span class="tech-pill">ResNet50</span>
+      <span class="tech-pill">EfficientNetB0</span>
+    </div>
+  </div>
+
+  <div class="stack-section fade-up delay-2">
+    <h3>Cloud &amp; Enterprise Automation</h3>
+    <div class="tech-pills">
+      <span class="tech-pill">Azure</span>
+      <span class="tech-pill">Azure AI Services</span>
+      <span class="tech-pill">Copilot Studio</span>
+      <span class="tech-pill">Power Automate</span>
+      <span class="tech-pill">Microsoft Teams</span>
+      <span class="tech-pill">Power BI</span>
+      <span class="tech-pill">Azure Data Factory</span>
+      <span class="tech-pill">Azure Databricks</span>
+      <span class="tech-pill">Azure Synapse</span>
+      <span class="tech-pill">ADLS Gen2</span>
+      <span class="tech-pill">Docker</span>
+      <span class="tech-pill">Git</span>
+      <span class="tech-pill">CI/CD Pipelines</span>
+    </div>
+  </div>
+
+  <div class="stack-section fade-up delay-3">
+    <h3>Backend &amp; Web Development</h3>
+    <div class="tech-pills">
+      <span class="tech-pill">Python</span>
+      <span class="tech-pill">FastAPI</span>
+      <span class="tech-pill">Flask</span>
+      <span class="tech-pill">Node.js</span>
+      <span class="tech-pill">Express.js</span>
+      <span class="tech-pill">React.js</span>
+      <span class="tech-pill">JavaScript</span>
+      <span class="tech-pill">Java</span>
+      <span class="tech-pill">C</span>
+    </div>
+  </div>
+
+  <div class="stack-section fade-up delay-4">
+    <h3>Blockchain &amp; Databases</h3>
+    <div class="tech-pills">
+      <span class="tech-pill">Solidity</span>
+      <span class="tech-pill">Ethereum</span>
+      <span class="tech-pill">Hyperledger Besu</span>
+      <span class="tech-pill">MySQL</span>
+      <span class="tech-pill">MSSQL</span>
+      <span class="tech-pill">PostgreSQL</span>
+      <span class="tech-pill">MongoDB</span>
+      <span class="tech-pill">Vector Databases</span>
+      <span class="tech-pill">SQL</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label fade-up">Portfolio</div>
+  <h2 class="section-title fade-up delay-1">Featured Projects</h2>
+  <div class="section-line"></div>
+
+  <a href="https://ieeexplore.ieee.org/document/11407766/authors#authors" target="_blank" rel="noopener" class="pub-card fade-up delay-2">
+    <span class="pub-tag">📄 IEEE Publication · ICATC 2025</span>
+    <h3>Integrating Sentiment Analysis and Historical Data to Predict Crude Oil Prices</h3>
+    <div class="venue">2025 IEEE International Conference on Advances in Technology and Computing (ICATC 2025)</div>
+    <p>Developed a hybrid sentiment-driven crude oil price forecasting framework by integrating historical market indicators with 50,000+ news articles and evaluating advanced ML/DL models, achieving approximately 1% MAPE using a custom LSTM architecture.</p>
+    <span class="ext-link">→ View on IEEE Xplore</span>
+  </a>
+
+  <div class="projects-grid">
+    <div class="project-card fade-up">
+      <a href="#" class="project-link">↗</a>
+      <span class="project-icon">🧠</span>
+      <span class="project-tag">Multimodal AI / NLP</span>
+      <h3>Mental Health Awareness AI Agent</h3>
+      <p>Multimodal AI system analyzing text, voice, and visual cues to identify emotions and assess stress. Implements four AI models including NLP, speech processing, and computer vision in a conversational framework.</p>
+      <div class="project-meta"><span>PyTorch</span><span>NLP</span><span>OpenCV</span><span>Speech AI</span></div>
+    </div>
+
+    <div class="project-card fade-up delay-1">
+      <a href="#" class="project-link">↗</a>
+      <span class="project-icon">🪪</span>
+      <span class="project-tag">Computer Vision / eKYC</span>
+      <h3>eKYC Identity Verification System</h3>
+      <p>OCR pipeline for NICs, passports, and driving licenses. Built face-matching algorithms and advanced liveness detection. Template classification models for accurate document structure identification.</p>
+      <div class="project-meta"><span>OCR</span><span>OpenCV</span><span>LangGraph</span><span>FastAPI</span></div>
+    </div>
+
+    <div class="project-card fade-up delay-2">
+      <a href="#" class="project-link">↗</a>
+      <span class="project-icon">⛓️</span>
+      <span class="project-tag">Blockchain / Healthcare</span>
+      <h3>Blockchain Patient Management System</h3>
+      <p>Blockchain-powered system storing prescriptions and diagnostic cards ensuring data integrity, security, and immutability. Handles patient data and appointments for doctors, nurses, pharmacists, and insurers.</p>
+      <div class="project-meta"><span>Solidity</span><span>Ethereum</span><span>Node.js</span><span>React.js</span></div>
+    </div>
+
+    <div class="project-card fade-up delay-3">
+      <a href="#" class="project-link">↗</a>
+      <span class="project-icon">🏥</span>
+      <span class="project-tag">ML / Healthcare</span>
+      <h3>Diabetes Patient Readmission Predictor</h3>
+      <p>Production-ready ML pipeline on 101k UCI patient encounters with patient-specific imputation, z-score outlier removal, and SMOTE balancing. SMOTE-balanced Random Forest achieved 92% test accuracy.</p>
+      <div class="project-meta"><span>XGBoost</span><span>CatBoost</span><span>SMOTE</span><span>Scikit-learn</span></div>
+    </div>
+
+    <div class="project-card fade-up delay-4">
+      <a href="https://github.com/ashikaShameera" target="_blank" rel="noopener" class="project-link">↗</a>
+      <span class="project-icon">💬</span>
+      <span class="project-tag">NLP / Analytics</span>
+      <h3>Student Feedback Sentiment Analysis</h3>
+      <p>ML system classifying and analyzing sentiment in student feedback, visualized through Power BI. Built Logistic Regression, SVM, XGBoost, Google BERT, and custom neural networks with TextBlob polarity extraction.</p>
+      <div class="project-meta"><span>BERT</span><span>XGBoost</span><span>TextBlob</span><span>Power BI</span></div>
+    </div>
+
+    <div class="project-card fade-up delay-5">
+      <a href="#" class="project-link">↗</a>
+      <span class="project-icon">☁️</span>
+      <span class="project-tag">Data Engineering / Azure</span>
+      <h3>Azure Retail Analytics Pipeline</h3>
+      <p>End-to-end Azure medallion architecture pipeline using ADF, ADLS Gen2, Databricks, and Synapse for automated ingestion, transformation, and analytics with a secure Power BI dashboard.</p>
+      <div class="project-meta"><span>Azure ADF</span><span>Databricks</span><span>Synapse</span><span>Power BI</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label fade-up">Career</div>
+  <h2 class="section-title fade-up delay-1">Professional Experience</h2>
+  <div class="section-line"></div>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">Jan 2026 — Present</div>
+      <div class="timeline-role">AI - Data Scientist</div>
+      <div class="timeline-company">@ <strong>IFS</strong> — Colombo, Sri Lanka</div>
+      <div class="timeline-desc"><ul>
+        <li>Architected and deployed AI agents leveraging LLMs, Azure AI services, and vector databases to automate financial reporting, variance analysis, and natural-language querying across multiple enterprise data sources.</li>
+        <li>Developed AI-powered document processing, audit management, and workflow automation platforms using Azure, Copilot Studio, Microsoft Teams, and Power Automate with CI/CD pipelines.</li>
+        <li>Enabled automated PDF data extraction, workflow orchestration, approval &amp; escalation management, compliance tracking, and seamless integration with enterprise databases.</li>
+      </ul></div>
+      <div class="timeline-tags">
+        <span class="timeline-tag">LLMs</span><span class="timeline-tag">Azure AI</span><span class="timeline-tag">AI Agents</span><span class="timeline-tag">Copilot Studio</span><span class="timeline-tag">Power Automate</span><span class="timeline-tag">Vector DB</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">Sep 2025 — Jan 2026</div>
+      <div class="timeline-role">Associate Data Scientist</div>
+      <div class="timeline-company">@ <strong>Epic Lanka</strong> — Sri Lanka</div>
+      <div class="timeline-desc"><ul>
+        <li>Developed AI agent solutions using LLMs, LangGraph, OpenAI APIs, and LLM frameworks. Integrated knowledge bases and vector databases via MCP Protocol to enhance intelligent systems.</li>
+        <li>Built eKYC solution with OCR for paper-based NICs, passports, and driving licenses, plus face-matching and advanced liveness detection algorithms to prevent fraud.</li>
+        <li>Implemented template classification models and advanced OCR workflows for accurate document structure identification across formats.</li>
+      </ul></div>
+      <div class="timeline-tags">
+        <span class="timeline-tag">LangGraph</span><span class="timeline-tag">OpenAI API</span><span class="timeline-tag">eKYC</span><span class="timeline-tag">OCR</span><span class="timeline-tag">MCP Protocol</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">Jul 2024 — Aug 2025</div>
+      <div class="timeline-role">Intern Data Scientist</div>
+      <div class="timeline-company">@ <strong>Epic Lanka</strong> — Sri Lanka</div>
+      <div class="timeline-desc"><ul>
+        <li>Built predictive and time-series forecasting models improving credit default prediction accuracy by up to 95%, enhancing financial risk assessment strategies.</li>
+        <li>Developed time-series forecasting for loan, leasing, and credit-card customer risk classification achieving up to 97% accuracy.</li>
+        <li>Built handwritten digit recognition systems using ResNet50 and EfficientNetB0 with custom preprocessing pipelines.</li>
+        <li>Developed backend REST APIs and interactive dashboards to deploy ML models for faster business decision-making.</li>
+      </ul></div>
+      <div class="timeline-tags">
+        <span class="timeline-tag">Time-Series</span><span class="timeline-tag">ResNet50</span><span class="timeline-tag">EfficientNetB0</span><span class="timeline-tag">FastAPI</span><span class="timeline-tag">Power BI</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label fade-up">Academics</div>
+  <h2 class="section-title fade-up delay-1">Education</h2>
+  <div class="section-line"></div>
+  <div class="edu-grid">
+    <div class="edu-card fade-up">
+      <div class="edu-year">2021 — 2025</div>
+      <h3>BSc (Hons) in Computer Science</h3>
+      <div class="school">University of Kelaniya</div>
+      <div class="detail">Specialization in Artificial Intelligence</div>
+      <div class="cgpa">CGPA: 3.87</div>
+    </div>
+    <div class="edu-card fade-up delay-1">
+      <div class="edu-year">April 2021</div>
+      <h3>Diploma in Information Technology</h3>
+      <div class="school">University of Colombo School of Computing</div>
+      <div class="detail">Foundation in computing and IT systems</div>
+    </div>
+    <div class="edu-card fade-up delay-2">
+      <div class="edu-year">Aug 2019</div>
+      <h3>G.C.E Advanced Level</h3>
+      <div class="school">Nalanda College, Colombo</div>
+      <div class="detail">Mathematics Stream · School Colours Award</div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+<section id="leadership">
+  <div class="section-label fade-up">Beyond code</div>
+  <h2 class="section-title fade-up delay-1">Leadership &amp; Awards</h2>
+  <div class="section-line"></div>
+  <div class="lead-grid">
+    <div class="lead-card fade-up">
+      <span class="lead-icon">👑</span>
+      <div><h4>President — ISACA Student Group</h4><p>Led the ISACA Student Group at the University of Kelaniya, organizing tech events and driving student engagement with industry professionals.</p></div>
+    </div>
+    <div class="lead-card fade-up delay-1">
+      <span class="lead-icon">⚙️</span>
+      <div><h4>Administrative Officer — ISACA Student Group</h4><p>Previously served as Administrative Officer, coordinating chapter activities and supporting student development initiatives at University of Kelaniya.</p></div>
+    </div>
+    <div class="lead-card fade-up delay-2">
+      <span class="lead-icon">💡</span>
+      <div><h4>Director — IT Unit, Leo Club</h4><p>Directed the IT Unit of the Leo Club of University of Kelaniya, overseeing digital infrastructure and technology-driven community service.</p></div>
+    </div>
+    <div class="lead-card fade-up delay-3">
+      <span class="lead-icon">🏅</span>
+      <div><h4>President Scout &amp; School Colours</h4><p>Awarded the prestigious President Scout by the Scout Association of Sri Lanka, and School Colours by Nalanda College — recognizing exceptional achievement and leadership.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label fade-up" style="justify-content:center">Contact</div>
+  <h2 class="section-title fade-up delay-1">Let's Build Intelligent<br>Systems Together</h2>
+  <div class="section-line" style="margin:0 auto 4rem"></div>
+  <div class="contact-inner fade-up delay-2">
+    <p>Whether it's a collaborative AI project, research opportunity, or enterprise automation challenge — I'm always open to meaningful conversations. Let's connect!</p>
+    <div class="contact-links">
+      <a href="mailto:ashikashameera@gmail.com" class="contact-link"><span>✉️</span>ashikashameera@gmail.com</a>
+      <a href="https://linkedin.com/in/ashikashameera" target="_blank" rel="noopener" class="contact-link"><span>💼</span>LinkedIn</a>
+      <a href="https://github.com/ashikaShameera" target="_blank" rel="noopener" class="contact-link"><span>🐙</span>GitHub</a>
+      <a href="https://ieeexplore.ieee.org/document/11407766/authors#authors" target="_blank" rel="noopener" class="contact-link"><span>📄</span>IEEE Paper</a>
+      <a href="tel:+94777973793" class="contact-link"><span>📞</span>+94 777 973 793</a>
+    </div>
+    <div class="location-block">
+      <div class="lbl">Based in</div>
+      <div class="loc">📍 Colombo, Sri Lanka</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-copy">Built with ❤️ by <span>Ashika Shameera</span> · 2026</div>
+  <div class="footer-links">
+    <a href="#hero">Back to top ↑</a>
+    <a href="https://linkedin.com/in/ashikashameera" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/ashikaShameera" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</footer>
+
+<script>
+// Custom cursor
+const cursor=document.getElementById('cursor');
+const ring=document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.transform='translate('+(mx-5)+'px,'+(my-5)+'px)';});
+function animRing(){rx+=(mx-rx-17)*.11;ry+=(my-ry-17)*.11;ring.style.transform='translate('+rx+'px,'+ry+'px)';requestAnimationFrame(animRing);}
+animRing();
+document.querySelectorAll('a,button,.project-card,.tech-pill,.lead-card,.edu-card,.stat-card,.info-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cursor.style.opacity='.35';ring.style.transform+=' scale(1.4)';});
+  el.addEventListener('mouseleave',()=>{cursor.style.opacity='1';});
+});
+
+// Typing animation
+const phrases=['AI Data Scientist','LLM Engineer','IEEE Researcher','Blockchain Developer','AI Agent Builder','eKYC Specialist','Enterprise AI Architect'];
+let pi=0,ci=0,del=false;
+const tel=document.getElementById('type-text');
+function type(){
+  const word=phrases[pi];
+  if(!del){tel.textContent=word.slice(0,++ci);if(ci===word.length){del=true;setTimeout(type,1900);return;}}
+  else{tel.textContent=word.slice(0,--ci);if(ci===0){del=false;pi=(pi+1)%phrases.length;}}
+  setTimeout(type,del?55:85);
+}
+type();
+
+// Neural network canvas
+const canvas=document.getElementById('neural-canvas');
+const ctx=canvas.getContext('2d');
+let W,H,nodes=[];
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
+resize();
+window.addEventListener('resize',()=>{resize();init();});
+function init(){
+  nodes=[];
+  const count=Math.floor(W*H/13000);
+  for(let i=0;i<count;i++){nodes.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.38,vy:(Math.random()-.5)*.38,r:Math.random()*1.8+.8,pulse:Math.random()*Math.PI*2});}
+}
+init();
+let mouseX=-999,mouseY=-999;
+document.addEventListener('mousemove',e=>{mouseX=e.clientX;mouseY=e.clientY;});
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  const t=Date.now()*.001;
+  nodes.forEach(n=>{
+    n.x+=n.vx;n.y+=n.vy;
+    if(n.x<0||n.x>W)n.vx*=-1;if(n.y<0||n.y>H)n.vy*=-1;
+    const dist=Math.hypot(n.x-mouseX,n.y-mouseY);
+    if(dist<100){n.x+=(n.x-mouseX)*.025;n.y+=(n.y-mouseY)*.025;}
+    const g=.5+.5*Math.sin(t*1.8+n.pulse);
+    ctx.beginPath();ctx.arc(n.x,n.y,n.r,0,Math.PI*2);
+    ctx.fillStyle='rgba(0,229,255,'+(0.25+g*0.38)+')';ctx.fill();
+  });
+  for(let i=0;i<nodes.length;i++){
+    for(let j=i+1;j<nodes.length;j++){
+      const a=nodes[i],b=nodes[j];
+      const d=Math.hypot(a.x-b.x,a.y-b.y);
+      const maxD=Math.min(W,H)*.17;
+      if(d<maxD){
+        ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
+        ctx.strokeStyle='rgba(0,229,255,'+(1-d/maxD)*0.26+')';ctx.lineWidth=.5;ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(draw);
+}
+draw();
+
+// Scroll animations
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:.12});
+document.querySelectorAll('.fade-up,.fade-left,.fade-right,.timeline-item').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
